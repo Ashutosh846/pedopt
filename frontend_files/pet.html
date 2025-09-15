@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pet Details - Pedopt</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pedopt — Find Your Perfect Pet</title>
+    <meta name="description" content="Pedopt - Adopt, donate, rescue, and care for animals." />
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script type="module" src="https://unpkg.com/lucide@0.230.0/dist/esm/lucide.js"></script>
+    <!-- FontAwesome (fallback) -->
+    <script src="https://kit.fontawesome.com/a2d9b3f9b8.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- Header -->
+    <header id="site-header" class="fixed top-0 left-0 right-0 z-40">
+        <nav class="backdrop-blur-md bg-gradient-to-r from-slate-900 via-sky-700 to-sky-400 text-white shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center gap-4">
+                        <a href="index.html" class="flex items-center gap-2">
+                            <div
+                                class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center ring-1 ring-white/10">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-paw">
+                                    <path d="M4.5 10.5c-.5-1.5.5-3 2-3s3 .5 3.5 2c.5 1.5-.5 3-2 3s-3-.5-3.5-2z"></path>
+                                    <path d="M13 10.5c.5-1.5 1.5-2 3-2s2.5 1.5 2 3c-.5 1.5-1.5 2-3 2s-2.5-1.5-2-3z">
+                                    </path>
+                                    <path d="M8 15.5c0 2 1.5 4 4 4s4-2 4-4-1.5-4-4-4-4 2-4 4z"></path>
+                                </svg>
+                            </div>
+                            <span class="font-semibold text-lg">Pedopt</span>
+                        </a>
+                        <ul class="hidden md:flex items-center gap-6 ml-6">
+                            <li><a href="index.html" class="hover:underline">Home</a></li>
+                            <li><a href="adopt.html" class="hover:underline">Adopt</a></li>
+                            <li><a href="donate.html" class="hover:underline">Donate</a></li>
+                            <li><a href="rescue.html" class="hover:underline">Rescue</a></li>
+                            <li><a href="explore.html" class="hover:underline">Explore</a></li>
+                            <li><a href="contact.html" class="hover:underline">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="hidden sm:block relative">
+                            <input id="globalSearch" type="search" placeholder="Search pets, breed, location..."
+                                class="px-3 py-2 rounded-md text-sm outline-none bg-white/20 placeholder-white/70 w-64" />
+
+                            <!-- Dropdown results -->
+                            <div id="searchResults"
+                                class="absolute left-0 mt-1 w-full bg-white text-black rounded-md shadow-lg hidden max-h-60 overflow-y-auto z-50">
+                            </div>
+                        </div>
+
+
+                        <div id="authButtons" class="flex items-center gap-2">
+                            <!-- Buttons populated by main.js using isLogin variable -->
+                        </div>
+
+                        <button id="menuToggle" class="md:hidden p-2 rounded-md hover:bg-white/10">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <header class="bg-sky-600 text-white p-4 text-center">
+        <h1 class="text-xl font-semibold">Pet Details</h1>
+    </header>
+
+    <!-- Content -->
+    <main class="max-w-3xl mx-auto p-6">
+        <div id="petDetails" class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-lg font-semibold">Loading...</h2>
+        </div>
+    </main>
+
+    <script>
+        async function loadPetDetails() {
+            // ✅ Get ID from URL
+            const params = new URLSearchParams(window.location.search);
+            const petId = parseInt(params.get('id'), 10);
+
+            if (!petId) {
+                document.getElementById('petDetails').innerHTML = "<p class='text-red-500'>Pet not found!</p>";
+                return;
+            }
+
+            try {
+                // ✅ Fetch data
+                const res = await fetch('./assets/js/pets.json');
+                const pets = await res.json();
+
+                // ✅ Find pet
+                const pet = pets.find(p => p.id === petId);
+
+                if (!pet) {
+                    document.getElementById('petDetails').innerHTML = "<p class='text-red-500'>Pet not found!</p>";
+                    return;
+                }
+
+                // ✅ Render pet details
+                document.getElementById('petDetails').innerHTML = `
+          <h2 class="text-2xl font-bold mb-2">${pet.name}</h2>
+          <p><strong>Type:</strong> ${pet.type}</p>
+          <p><strong>Breed:</strong> ${pet.breed}</p>
+          <p><strong>Age:</strong> ${pet.age}</p>
+          <p><strong>Location:</strong> ${pet.location}</p>
+
+          <button onclick="window.history.back()" 
+                  class="mt-4 px-4 py-2 bg-sky-600 text-white rounded-md hover:bg-sky-700">
+            ⬅ Back
+          </button>
+        `;
+            } catch (err) {
+                console.error("Error loading pet:", err);
+                document.getElementById('petDetails').innerHTML = "<p class='text-red-500'>Error loading pet details.</p>";
+            }
+        }
+
+        loadPetDetails();
+    </script>
+</body>
+
+</html>

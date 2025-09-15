@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "name": "Bella",
+    "type": "Dog",
+    "breed": "Labrador Retriever",
+    "age": "2 years",
+    "location": "Nagpur"
+  },
+  {
+    "id": 2,
+    "name": "Milo",
+    "type": "Cat",
+    "breed": "Persian",
+    "age": "1 year",
+    "location": "Pune"
+  },
+  {
+    "id": 3,
+    "name": "Rocky",
+    "type": "Dog",
+    "breed": "German Shepherd",
+    "age": "3 years",
+    "location": "Mumbai"
+  },
+  {
+    "id": 4,
+    "name": "Coco",
+    "type": "Bird",
+    "breed": "Parrot",
+    "age": "6 months",
+    "location": "Delhi"
+  },
+  {
+    "id": 5,
+    "name": "Luna",
+    "type": "Cat",
+    "breed": "Siamese",
+    "age": "2 years",
+    "location": "Nagpur"
+  },
+  {
+    "id": 6,
+    "name": "Charlie",
+    "type": "Dog",
+    "breed": "Golden Retriever",
+    "age": "1 year",
+    "location": "Hyderabad"
+  },
+  {
+    "id": 7,
+    "name": "Simba",
+    "type": "Cat",
+    "breed": "Bengal",
+    "age": "2 years",
+    "location": "Bangalore"
+  },
+  {
+    "id": 8,
+    "name": "Buddy",
+    "type": "Dog",
+    "breed": "Beagle",
+    "age": "4 years",
+    "location": "Chennai"
+  },
+  {
+    "id": 9,
+    "name": "Ginger",
+    "type": "Cat",
+    "breed": "Maine Coon",
+    "age": "5 years",
+    "location": "Delhi"
+  },
+  {
+    "id": 10,
+    "name": "Ruby",
+    "type": "Rabbit",
+    "breed": "Netherland Dwarf",
+    "age": "8 months",
+    "location": "Nagpur"
+  },
+  {
+    "id": 11,
+    "name": "Oscar",
+    "type": "Dog",
+    "breed": "Pug",
+    "age": "3 years",
+    "location": "Indore"
+  },
+  {
+    "id": 12,
+    "name": "Shadow",
+    "type": "Cat",
+    "breed": "Russian Blue",
+    "age": "2 years",
+    "location": "Nagpur"
+  },
+  {
+    "id": 13,
+    "name": "Chirpy",
+    "type": "Bird",
+    "breed": "Lovebird",
+    "age": "1 year",
+    "location": "Nagpur"
+  },
+  {
+    "id": 14,
+    "name": "Max",
+    "type": "Dog",
+    "breed": "Dalmatian",
+    "age": "2 years",
+    "location": "Pune"
+  },
+  {
+    "id": 15,
+    "name": "Snow",
+    "type": "Cat",
+    "breed": "Himalayan",
+    "age": "1 year",
+    "location": "Delhi"
+  },
+  {
+    "id": 16,
+    "name": "Tiger",
+    "type": "Dog",
+    "breed": "Rottweiler",
+    "age": "4 years",
+    "location": "Mumbai"
+  },
+  {
+    "id": 17,
+    "name": "Whiskers",
+    "type": "Cat",
+    "breed": "Tabby",
+    "age": "3 years",
+    "location": "Chennai"
+  },
+  {
+    "id": 18,
+    "name": "Piku",
+    "type": "Bird",
+    "breed": "Cockatiel",
+    "age": "6 months",
+    "location": "Hyderabad"
+  },
+  {
+    "id": 19,
+    "name": "Bruno",
+    "type": "Dog",
+    "breed": "Bulldog",
+    "age": "5 years",
+    "location": "Bangalore"
+  },
+  {
+    "id": 20,
+    "name": "Misty",
+    "type": "Cat",
+    "breed": "British Shorthair",
+    "age": "2 years",
+    "location": "Indore"
+  },
+  {
+    "id": 21,
+    "name": "Lucky",
+    "type": "Dog",
+    "breed": "Shih Tzu",
+    "age": "1 year",
+    "location": "Nagpur"
+  },
+  {
+    "id": 22,
+    "name": "Fluffy",
+    "type": "Rabbit",
+    "breed": "Angora",
+    "age": "2 years",
+    "location": "Delhi"
+  },
+  {
+    "id": 23,
+    "name": "Leo",
+    "type": "Cat",
+    "breed": "Abyssinian",
+    "age": "3 years",
+    "location": "Mumbai"
+  },
+  {
+    "id": 24,
+    "name": "Rex",
+    "type": "Dog",
+    "breed": "Doberman",
+    "age": "2 years",
+    "location": "Pune"
+  },
+  {
+    "id": 25,
+    "name": "Cinnamon",
+    "type": "Cat",
+    "breed": "Ragdoll",
+    "age": "1 year",
+    "location": "Bangalore"
+  },
+  {
+    "id": 26,
+    "name": "Zara",
+    "type": "Dog",
+    "breed": "Cocker Spaniel",
+    "age": "3 years",
+    "location": "Delhi"
+  },
+  {
+    "id": 27,
+    "name": "Smokey",
+    "type": "Cat",
+    "breed": "Scottish Fold",
+    "age": "4 years",
+    "location": "Nagpur"
+  },
+  {
+    "id": 28,
+    "name": "Sunny",
+    "type": "Bird",
+    "breed": "Budgerigar",
+    "age": "7 months",
+    "location": "Chennai"
+  },
+  {
+    "id": 29,
+    "name": "Jack",
+    "type": "Dog",
+    "breed": "Husky",
+    "age": "2 years",
+    "location": "Hyderabad"
+  },
+  {
+    "id": 30,
+    "name": "Nala",
+    "type": "Cat",
+    "breed": "Sphynx",
+    "age": "1 year",
+    "location": "Pune"
+  }
+]

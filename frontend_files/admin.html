@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pedopt Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-lg flex flex-col">
+    <div class="p-6 border-b">
+      <h1 class="text-2xl font-bold text-sky-600">Pedopt Admin</h1>
+    </div>
+    <nav class="flex-1 p-4">
+      <ul class="space-y-2">
+        <li><a href="#" class="block px-4 py-2 rounded hover:bg-sky-50 text-sky-600 font-semibold">Dashboard</a></li>
+        <li><a href="#users" class="block px-4 py-2 rounded hover:bg-sky-50">Users</a></li>
+        <li><a href="#items" class="block px-4 py-2 rounded hover:bg-sky-50">Pets</a></li>
+        <li><a href="#donations" class="block px-4 py-2 rounded hover:bg-sky-50">Donations</a></li>
+        <li><a href="#missions" class="block px-4 py-2 rounded hover:bg-sky-50">Missions</a></li>
+      </ul>
+    </nav>
+    <div class="p-4 border-t">
+      <button id="logoutBtn" class="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col">
+    <!-- Header -->
+    <header class="bg-white shadow sticky top-0 z-20 flex justify-between items-center px-6 py-4">
+      <h2 class="text-xl font-semibold">Admin Dashboard</h2>
+      <div id="adminAuth" class="flex items-center gap-3"></div>
+    </header>
+
+    <!-- Content -->
+    <main class="p-6 space-y-6 overflow-auto">
+      <!-- Summary Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
+          <h3 class="text-sm text-gray-500">Total Users</h3>
+          <p id="usersCount" class="text-2xl font-bold text-sky-600">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
+          <h3 class="text-sm text-gray-500">Total Pets</h3>
+          <p id="itemsCount" class="text-2xl font-bold text-green-600">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
+          <h3 class="text-sm text-gray-500">Donations</h3>
+          <p id="donationsCount" class="text-2xl font-bold text-purple-600">0</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl shadow hover:shadow-lg transition">
+          <h3 class="text-sm text-gray-500">Missions</h3>
+          <p id="missionsCount" class="text-2xl font-bold text-orange-600">0</p>
+        </div>
+      </div>
+
+      <!-- Detailed Sections -->
+      <section id="users" class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-lg font-semibold mb-4">Users</h2>
+        <div id="usersList" class="text-sm text-gray-600">Loading...</div>
+      </section>
+
+      <section id="items" class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-lg font-semibold mb-4">Pets</h2>
+        <div id="itemsList" class="text-sm text-gray-600">Loading...</div>
+      </section>
+
+      <section id="donations" class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-lg font-semibold mb-4">Donations</h2>
+        <div id="donationsList" class="text-sm text-gray-600">Loading...</div>
+      </section>
+
+      <section id="missions" class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-lg font-semibold mb-4">Missions</h2>
+        <div id="missionsList" class="text-sm text-gray-600">Loading...</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Script -->
+  <script>
+    async function authFetch(url, opts = {}) {
+      opts.headers = opts.headers || {};
+      opts.headers['Content-Type'] = 'application/json';
+      const token = localStorage.getItem('token');
+      if (token) opts.headers['Authorization'] = 'Bearer ' + token;
+      const base = 'http://localhost:4000/api';
+      return fetch(base + url, opts);
+    }
+
+    async function loadAll() {
+      try {
+        const users = await (await authFetch('/admin/users')).json();
+        document.getElementById('usersList').innerHTML = '<pre>' + JSON.stringify(users, null, 2) + '</pre>';
+        document.getElementById('usersCount').textContent = users.length;
+      } catch (e) { document.getElementById('usersList').textContent = 'Failed to load users'; }
+
+      try {
+        const items = await (await authFetch('/admin/items')).json();
+        document.getElementById('itemsList').innerHTML = '<pre>' + JSON.stringify(items, null, 2) + '</pre>';
+        document.getElementById('itemsCount').textContent = items.length;
+      } catch (e) { document.getElementById('itemsList').textContent = 'Failed to load items'; }
+
+      try {
+        const donations = await (await authFetch('/admin/donations')).json();
+        document.getElementById('donationsList').innerHTML = '<pre>' + JSON.stringify(donations, null, 2) + '</pre>';
+        document.getElementById('donationsCount').textContent = donations.length;
+      } catch (e) { document.getElementById('donationsList').textContent = 'Failed to load donations'; }
+
+      try {
+        const missions = await (await authFetch('/admin/missions')).json();
+        document.getElementById('missionsList').innerHTML = '<pre>' + JSON.stringify(missions, null, 2) + '</pre>';
+        document.getElementById('missionsCount').textContent = missions.length;
+      } catch (e) { document.getElementById('missionsList').textContent = 'Failed to load missions'; }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAll();
+      const token = localStorage.getItem('token');
+      const adminAuth = document.getElementById('adminAuth');
+
+      if (token) {
+        const btn = document.createElement('button');
+        btn.textContent = 'Refresh';
+        btn.className = 'px-3 py-1 bg-sky-600 text-white rounded hover:bg-sky-700';
+        btn.addEventListener('click', loadAll);
+        adminAuth.appendChild(btn);
+      } else {
+        adminAuth.innerHTML = '<div class="text-sm text-red-500">Not logged in as admin</div>';
+      }
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        localStorage.removeItem('token');
+        window.location.href = 'auth.html';
+      });
+    });
+  </script>
+</body>
+</html>

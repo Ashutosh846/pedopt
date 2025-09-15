@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us — Pedopt | Find Your Perfect Pet</title>
+  <meta name="description" content="Learn about Pedopt's mission to connect loving homes with pets in need through adoption, donation, and rescue services." />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script type="module" src="https://unpkg.com/lucide@0.230.0/dist/esm/lucide.js"></script>
+  <!-- FontAwesome (fallback) -->
+  <script src="https://kit.fontawesome.com/a2d9b3f9b8.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="min-h-screen bg-gray-50 text-slate-800">
+  <!-- Shared Navbar (included across pages) -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40">
+    <nav class="backdrop-blur-md bg-gradient-to-r from-slate-900 via-sky-700 to-sky-400 text-white shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <div class="flex items-center gap-4">
+            <a href="index.html" class="flex items-center gap-2">
+              <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center ring-1 ring-white/10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                  class="lucide lucide-paw">
+                  <path d="M4.5 10.5c-.5-1.5.5-3 2-3s3 .5 3.5 2c.5 1.5-.5 3-2 3s-3-.5-3.5-2z"></path>
+                  <path d="M13 10.5c.5-1.5 1.5-2 3-2s2.5 1.5 2 3c-.5 1.5-1.5 2-3 2s-2.5-1.5-2-3z"></path>
+                  <path d="M8 15.5c0 2 1.5 4 4 4s4-2 4-4-1.5-4-4-4-4 2-4 4z"></path>
+                </svg>
+              </div>
+              <span class="font-semibold text-lg">Pedopt</span>
+            </a>
+            <ul class="hidden md:flex items-center gap-6 ml-6">
+              <li><a href="index.html" class="hover:underline">Home</a></li>
+              <li><a href="about.html" class="hover:underline text-sky-200">About</a></li>
+              <li><a href="adopt.html" class="hover:underline">Adopt</a></li>
+              <li><a href="donate.html" class="hover:underline">Donate</a></li>
+              <li><a href="rescue.html" class="hover:underline">Rescue</a></li>
+              <li><a href="explore.html" class="hover:underline">Explore</a></li>
+              <li><a href="contact.html" class="hover:underline">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="hidden sm:block relative">
+              <input id="globalSearch" type="search" placeholder="Search pets, breed, location..."
+                class="px-3 py-2 rounded-md text-sm outline-none bg-white/20 placeholder-white/70 w-64" />
+
+              <!-- Dropdown results -->
+              <div id="searchResults"
+                class="absolute left-0 mt-1 w-full bg-white text-black rounded-md shadow-lg hidden max-h-60 overflow-y-auto z-50">
+              </div>
+            </div>
+
+
+            <div id="authButtons" class="flex items-center gap-2">
+              <!-- Buttons populated by main.js using isLogin variable -->
+            </div>
+
+            <button id="menuToggle" class="md:hidden p-2 rounded-md hover:bg-white/10">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pt-20">
+    <!-- Hero Section -->
+    <section class="bg-white pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-6">
+            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">About <span class="text-sky-600">Pedopt</span></h1>
+            <p class="text-lg text-slate-600">We're on a mission to create a world where every pet has a loving home. Through technology and compassion, we connect rescued animals with families ready to welcome them.</p>
+            <div class="flex items-center gap-4">
+              <a href="adopt.html"
+                class="inline-block px-6 py-3 rounded-full bg-gradient-to-r from-sky-600 to-sky-400 text-white shadow-md transform transition hover:scale-105">Start Adopting</a>
+              <a href="#mission" class="text-sm underline hover:no-underline">Our Mission</a>
+            </div>
+          </div>
+
+          <div class="order-first md:order-last">
+            <div class="bg-gradient-to-br from-sky-50 to-white p-6 rounded-2xl shadow-xl">
+              <img
+                src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                alt="Happy pets with their families" class="w-full h-80 object-cover rounded-lg shadow-md">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section id="mission" class="py-16 bg-gradient-to-r from-sky-50 to-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-slate-800 mb-4">Our Mission</h2>
+          <p class="text-lg text-slate-600 max-w-3xl mx-auto">Pedopt is a non-profit initiative dedicated to bridging the gap between rescued pets and compassionate adopters. We believe every animal deserves a second chance at happiness.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-gradient-to-r from-sky-600 to-sky-400 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl">❤️</span>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Compassionate Care</h3>
+            <p class="text-slate-600">We ensure every pet receives the love, medical care, and attention they need before finding their forever home.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-gradient-to-r from-sky-600 to-sky-400 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl">🏠</span>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Perfect Matches</h3>
+            <p class="text-slate-600">Our advanced matching system connects pets with families based on lifestyle, preferences, and compatibility.</p>
+          </div>
+          
+          <div class="text-center">
+            <div class="w-16 h-16 bg-gradient-to-r from-sky-600 to-sky-400 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span class="text-2xl">🌟</span>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Community Impact</h3>
+            <p class="text-slate-600">Together with volunteers and donors, we're building a community that actively works to reduce pet homelessness.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Company Details -->
+    <section class="py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div>
+            <h2 class="text-3xl font-bold text-slate-800 mb-6">Who We Are</h2>
+            <div class="space-y-4 text-slate-600">
+              <p>Founded in 2020, Pedopt has grown from a small local initiative to a comprehensive platform serving communities nationwide. We partner with over 500 animal shelters, rescue organizations, and veterinary clinics to ensure every pet gets the care they deserve.</p>
+              
+              <p>Our team of animal welfare experts, veterinarians, and technology specialists work tirelessly to improve the adoption experience for both pets and families. We've successfully facilitated over 15,000 adoptions and raised more than $2 million for animal welfare causes.</p>
+              
+              <p>What sets us apart is our holistic approach to animal welfare. Beyond just adoption, we provide comprehensive support including rescue operations, medical care funding, educational resources, and post-adoption support to ensure lasting, happy relationships.</p>
+            </div>
+          </div>
+          
+          <div class="space-y-6">
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+              <h3 class="text-xl font-semibold mb-4 flex items-center gap-2">
+                <span class="text-sky-600">📊</span>
+                Impact by Numbers
+              </h3>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-sky-600">15,000+</div>
+                  <div class="text-sm text-slate-600">Successful Adoptions</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-sky-600">500+</div>
+                  <div class="text-sm text-slate-600">Partner Shelters</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-sky-600">$2M+</div>
+                  <div class="text-sm text-slate-600">Funds Raised</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-2xl font-bold text-sky-600">50,000+</div>
+                  <div class="text-sm text-slate-600">Active Users</div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-gradient-to-r from-sky-50 to-white p-6 rounded-xl">
+              <h3 class="text-xl font-semibold mb-4">Our Certifications</h3>
+              <ul class="space-y-2 text-slate-600">
+                <li class="flex items-center gap-2">
+                  <span class="text-green-600">✓</span>
+                  501(c)(3) Non-Profit Organization
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-green-600">✓</span>
+                  Better Business Bureau Accredited
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-green-600">✓</span>
+                  ASPCA Partner Organization
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-green-600">✓</span>
+                  Petfinder National Partner
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-center mb-12">How We Help</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <a href="adopt.html" class="group">
+            <div class="p-6 bg-gradient-to-br from-white to-sky-50 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
+              <div class="text-3xl mb-3">🐕</div>
+              <h3 class="font-semibold text-lg mb-2 group-hover:text-sky-600">Pet Adoption</h3>
+              <p class="text-sm text-slate-600">Browse thousands of pets available for adoption. Filter by breed, age, size, and location to find your perfect companion.</p>
+            </div>
+          </a>
+
+          <a href="donate.html" class="group">
+            <div class="p-6 bg-gradient-to-br from-white to-sky-50 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
+              <div class="text-3xl mb-3">💝</div>
+              <h3 class="font-semibold text-lg mb-2 group-hover:text-sky-600">Donation Platform</h3>
+              <p class="text-sm text-slate-600">Support shelters directly with monetary donations, supplies, or sponsor specific medical treatments for pets in need.</p>
+            </div>
+          </a>
+
+          <a href="rescue.html" class="group">
+            <div class="p-6 bg-gradient-to-br from-white to-sky-50 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
+              <div class="text-3xl mb-3">🚨</div>
+              <h3 class="font-semibold text-lg mb-2 group-hover:text-sky-600">Rescue Operations</h3>
+              <p class="text-sm text-slate-600">Report animals in distress or join our network of volunteers for rescue missions and emergency interventions.</p>
+            </div>
+          </a>
+
+          <a href="tips.html" class="group">
+            <div class="p-6 bg-gradient-to-br from-white to-sky-50 rounded-xl shadow hover:shadow-lg transition transform hover:-translate-y-1">
+              <div class="text-3xl mb-3">🩺</div>
+              <h3 class="font-semibold text-lg mb-2 group-hover:text-sky-600">Pet Care Resources</h3>
+              <p class="text-sm text-slate-600">Access comprehensive guides on pet health, training, nutrition, and wellness from certified veterinarians.</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Team/Values Section -->
+    <section class="py-16 bg-gradient-to-r from-sky-50 to-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-slate-800 mb-4">Our Core Values</h2>
+          <p class="text-lg text-slate-600 max-w-2xl mx-auto">Everything we do is guided by our commitment to animal welfare and creating lasting bonds between pets and families.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+            <div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span class="text-xl">🤝</span>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Transparency</h3>
+            <p class="text-slate-600">We maintain open communication about pet histories, medical records, and organizational operations.</p>
+          </div>
+          
+          <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+            <div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span class="text-xl">🛡️</span>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Safety First</h3>
+            <p class="text-slate-600">Rigorous health screenings and behavioral assessments ensure safe, successful adoptions.</p>
+          </div>
+          
+          <div class="bg-white p-6 rounded-xl shadow-lg text-center">
+            <div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span class="text-xl">🌱</span>
+            </div>
+            <h3 class="font-semibold text-lg mb-2">Sustainable Impact</h3>
+            <p class="text-slate-600">We focus on long-term solutions to reduce pet overpopulation and homelessness.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold text-slate-800 mb-4">Ready to Make a Difference?</h2>
+        <p class="text-lg text-slate-600 mb-8">Whether you're looking to adopt, donate, volunteer, or spread awareness, there are many ways to support our mission.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="adopt.html" class="inline-block px-8 py-3 rounded-full bg-gradient-to-r from-sky-600 to-sky-400 text-white shadow-md transform transition hover:scale-105">Browse Pets</a>
+          <a href="donate.html" class="inline-block px-8 py-3 rounded-full border-2 border-sky-600 text-sky-600 hover:bg-sky-600 hover:text-white transition">Make a Donation</a>
+          <a href="contact.html" class="inline-block px-8 py-3 rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">Get Involved</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="mt-12 bg-gradient-to-r from-slate-900 via-sky-700 to-sky-400 text-white">
+    <div class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 10.5c-.5-1.5.5-3 2-3s3 .5 3.5 2c.5 1.5-.5 3-2 3s-3-.5-3.5-2z"></path>
+                <path d="M13 10.5c.5-1.5 1.5-2 3-2s2.5 1.5 2 3c-.5 1.5-1.5 2-3 2s-2.5-1.5-2-3z"></path>
+                <path d="M8 15.5c0 2 1.5 4 4 4s4-2 4-4-1.5-4-4-4-4 2-4 4z"></path>
+              </svg>
+            </div>
+            <h4 class="font-semibold text-lg">Pedopt</h4>
+          </div>
+          <p class="text-white/80 mb-4">A non-profit initiative dedicated to connecting rescued pets with loving families. Every adoption saves a life and makes room for another rescue.</p>
+          <p class="text-sm text-white/70">© 2024 Pedopt. All rights reserved. | Tax ID: 12-3456789</p>
+        </div>
+        
+        <div>
+          <h5 class="font-semibold mb-3">Quick Links</h5>
+          <ul class="space-y-2 text-sm text-white/80">
+            <li><a href="adopt.html" class="hover:text-white">Adopt a Pet</a></li>
+            <li><a href="donate.html" class="hover:text-white">Make a Donation</a></li>
+            <li><a href="rescue.html" class="hover:text-white">Report a Rescue</a></li>
+            <li><a href="contact.html" class="hover:text-white">Contact Us</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h5 class="font-semibold mb-3">Connect</h5>
+          <div class="flex flex-col gap-2 text-sm text-white/80">
+            <a href="#" class="hover:text-white">Facebook</a>
+            <a href="https://www.instagram.com/" class="hover:text-white">Instagram</a>
+            <a href="#" class="hover:text-white">Twitter</a>
+            <a href="#" class="hover:text-white">Newsletter</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>/* Init icons if lucide loaded */ if (window.lucide) window.lucide && window.lucide.createIcons();</script>
+</body>
+
+</html>
