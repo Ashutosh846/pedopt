@@ -4,81 +4,442 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auth Page</title>
+    <title>Login & Register — Pedopt</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .animate-slideIn { animation: slideIn 0.6s ease-out; }
+        .animate-shake { animation: shake 0.6s ease-in-out; }
+        .animate-bounce-custom { animation: bounce 1s ease-in-out; }
+    </style>
 </head>
 
-<body class="bg-gray-100 flex items-center justify-center h-screen">
-    <div class="bg-white p-6 rounded-xl shadow-md w-96">
-        <h1 class="text-2xl font-bold text-center mb-4">Signup / Login</h1>
+<body class="min-h-screen bg-gray-50 text-slate-800">
+    <!-- Navbar -->
+    <header id="site-header" class="fixed top-0 left-0 right-0 z-40">
+        <nav class="backdrop-blur-md bg-gradient-to-r from-slate-900 via-sky-700 to-sky-400 text-white shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center gap-4">
+                        <a href="index.html" class="flex items-center gap-2">
+                            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center ring-1 ring-white/10">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                    class="lucide lucide-paw">
+                                    <path d="M4.5 10.5c-.5-1.5.5-3 2-3s3 .5 3.5 2c.5 1.5-.5 3-2 3s-3-.5-3.5-2z"></path>
+                                    <path d="M13 10.5c.5-1.5 1.5-2 3-2s2.5 1.5 2 3c-.5 1.5-1.5 2-3 2s-2.5-1.5-2-3z"></path>
+                                    <path d="M8 15.5c0 2 1.5 4 4 4s4-2 4-4-1.5-4-4-4-4 2-4 4z"></path>
+                                </svg>
+                            </div>
+                            <span class="font-semibold text-lg">Pedopt</span>
+                        </a>
+                        <ul class="hidden md:flex items-center gap-6 ml-6">
+                            <li><a href="index.html" class="hover:underline">Home</a></li>
+                            <li><a href="about.html" class="hover:underline">About</a></li>
+                            <li><a href="adopt.html" class="hover:underline">Adopt</a></li>
+                            <li><a href="donate.html" class="hover:underline">Donate</a></li>
+                            <li><a href="rescue.html" class="hover:underline">Rescue</a></li>
+                            <li><a href="contact.html" class="hover:underline">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
 
-        <!-- Signup Form -->
-        <div id="signupForm">
-            <h2 class="text-lg font-semibold mb-2">Create Account</h2>
-            <input id="signupName" type="text" placeholder="Name" class="w-full mb-2 p-2 border rounded">
-            <input id="signupEmail" type="email" placeholder="Email" class="w-full mb-2 p-2 border rounded">
-            <input id="signupPassword" type="password" placeholder="Password" class="w-full mb-4 p-2 border rounded">
-            <button onclick="signup()"
-                class="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600">Signup</button>
+    <main class="pt-16 min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-50 via-blue-50 to-purple-50">
+        <!-- Auth Container -->
+        <div class="w-full max-w-md mx-auto px-4">
+            <!-- Logo & Welcome -->
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-gradient-to-r from-sky-600 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                        stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4.5 10.5c-.5-1.5.5-3 2-3s3 .5 3.5 2c.5 1.5-.5 3-2 3s-3-.5-3.5-2z"></path>
+                        <path d="M13 10.5c.5-1.5 1.5-2 3-2s2.5 1.5 2 3c-.5 1.5-1.5 2-3 2s-2.5-1.5-2-3z"></path>
+                        <path d="M8 15.5c0 2 1.5 4 4 4s4-2 4-4-1.5-4-4-4-4 2-4 4z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Welcome to Pedopt</h1>
+                <p class="text-gray-600">Sign in to help pets find loving homes</p>
+            </div>
+
+            <!-- Login Form -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 backdrop-blur-sm border border-white/20 animate-slideIn" id="loginSection">
+
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <input id="loginEmail" type="email" required
+                            class="w-full px-4 py-4 rounded-xl border border-gray-200 focus:ring-2 focus:ring-sky-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200"
+                            placeholder="Email address">
+                    </div>
+                    <div>
+                        <input id="loginPassword" type="password" required
+                            class="w-full px-4 py-4 rounded-xl border border-gray-200 focus:ring-2 focus:ring-sky-500 focus:border-transparent bg-gray-50 focus:bg-white transition-all duration-200"
+                            placeholder="Password">
+                    </div>
+                    <button type="submit" id="loginBtn"
+                        class="w-full bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 hover:scale-105 active:scale-95">
+                        <span id="loginBtnText">Sign In</span>
+                        <svg id="loginSpinner" class="hidden animate-spin ml-2 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="mt-6">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <button id="googleSignIn" class="w-full flex justify-center items-center px-4 py-3 border border-gray-300 rounded-xl shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-all duration-200">
+                            <svg class="w-5 h-5 mr-3" viewBox="0 0 24 24">
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                            </svg>
+                            Google Sign-In (Setup Required)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <p class="text-sm text-gray-600">
+                        New to Pedopt? 
+                        <button onclick="showSignup()" class="text-sky-600 hover:text-sky-700 font-semibold underline decoration-2 underline-offset-2">Create account</button>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 backdrop-blur-sm border border-white/20 hidden mt-6" id="signupSection">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-2">Create Account</h2>
+                    <p class="text-gray-600">Join our pet-loving community</p>
+                </div>
+
+                    <form id="signupForm" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                <input id="signupName" type="text" required
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                    placeholder="Enter your full name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                <input id="signupPhone" type="tel"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                    placeholder="(555) 123-4567">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                            <input id="signupEmail" type="email" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Password *</label>
+                            <input id="signupPassword" type="password" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                placeholder="Create a password">
+                            <p class="text-xs text-gray-500 mt-1">Must be at least 6 characters long</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                            <input id="signupAddress" type="text"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                placeholder="Street address">
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">City</label>
+                                <input id="signupCity" type="text"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                    placeholder="City">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">State</label>
+                                <input id="signupState" type="text"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                    placeholder="State">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">ZIP Code</label>
+                                <input id="signupZip" type="text"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                    placeholder="12345">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Date of Birth</label>
+                            <input id="signupDOB" type="date"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        </div>
+                        <button type="submit" id="signupBtn"
+                            class="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold py-4 px-6 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 hover:scale-105 active:scale-95">
+                            <span id="signupBtnText">🐾 Create Account</span>
+                            <svg id="signupSpinner" class="hidden animate-spin ml-2 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </form>
+
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">
+                        Already have an account? 
+                        <button onclick="hideSignup()" class="text-green-600 hover:text-green-700 font-semibold underline decoration-2 underline-offset-2">Sign in here</button>
+                    </p>
+                </div>
+            </div>
+            <!-- Message Display -->
+            <div id="messageContainer" class="mt-6 hidden">
+                <div id="message" class="p-4 rounded-xl text-center font-medium"></div>
+            </div>
         </div>
+    </main>
 
-        <hr class="my-4">
-
-        <!-- Login Form -->
-        <div id="loginForm">
-            <h2 class="text-lg font-semibold mb-2">Login</h2>
-            <input id="loginEmail" type="email" placeholder="Email" class="w-full mb-2 p-2 border rounded">
-            <input id="loginPassword" type="password" placeholder="Password" class="w-full mb-4 p-2 border rounded">
-            <button onclick="login()"
-                class="w-full bg-green-500 text-white py-2 rounded hover:bg-green-600">Login</button>
+    <footer class="bg-gradient-to-r from-slate-900 via-sky-700 to-sky-400 text-white py-6">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2024 Pedopt. All rights reserved.</p>
         </div>
+    </footer>
 
-        <p id="message" class="mt-4 text-center text-sm text-red-500"></p>
-    </div>
 
     <script>
-        const API_BASE = "http://localhost:4000"; // Change if different
+        const API_BASE = "http://localhost:5000/api";
+        const GOOGLE_CLIENT_ID = "534462249159-ldgejqaa2302htog23auodt823laqan9.apps.googleusercontent.com";
 
-        async function signup() {
-            const name = document.getElementById('signupName').value;
-            const email = document.getElementById('signupEmail').value;
-            const password = document.getElementById('signupPassword').value;
-
-            const res = await fetch(`${API_BASE}/api/auth/register`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, email, password })
-            });
-
-            const data = await res.json();
-            document.getElementById('message').innerText = res.ok ? 'Signup successful!' : data.error;
-        }
-
-        async function login() {
-            const email = document.getElementById('loginEmail').value;
-            const password = document.getElementById('loginPassword').value;
-
-            const res = await fetch(`${API_BASE}/api/auth/login`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
-            });
-
-            const data = await res.json();
-            if (res.ok) {
-                localStorage.setItem('token', data.token);
-                document.getElementById('message').innerText = 'Login successful! Redirecting...';
-
-                // ✅ Redirect to home page after 1 second
+        function showMessage(text, type = 'error') {
+            const container = document.getElementById('messageContainer');
+            const message = document.getElementById('message');
+            
+            const icon = type === 'success' ? '✅' : '❌';
+            message.innerHTML = `<span class="inline-block mr-2 animate-bounce-custom">${icon}</span>${text}`;
+            
+            message.className = `p-4 rounded-xl text-center font-medium animate-slideIn shadow-lg ${
+                type === 'success' 
+                    ? 'bg-gradient-to-r from-green-50 to-emerald-50 text-green-700 border border-green-200' 
+                    : 'bg-gradient-to-r from-red-50 to-pink-50 text-red-700 border border-red-200'
+            }`;
+            
+            container.classList.remove('hidden');
+            
+            // Auto-hide with fade out
+            setTimeout(() => {
+                message.style.transition = 'all 0.5s ease-out';
+                message.style.opacity = '0';
+                message.style.transform = 'translateY(-20px) scale(0.95)';
                 setTimeout(() => {
-                    window.location.href = "index.html"; // Change to your home page path
-                }, 1000);
-
-            } else {
-                document.getElementById('message').innerText = data.error;
-            }
+                    container.classList.add('hidden');
+                    message.style.opacity = '1';
+                    message.style.transform = 'translateY(0) scale(1)';
+                }, 500);
+            }, 4000);
         }
 
+        function showSignup() {
+            const section = document.getElementById('signupSection');
+            section.classList.remove('hidden');
+            section.classList.add('animate-slideIn');
+            document.getElementById('messageContainer').classList.add('hidden');
+        }
+
+        function hideSignup() {
+            const section = document.getElementById('signupSection');
+            section.style.transition = 'all 0.4s ease-out';
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(-30px) scale(0.95)';
+            setTimeout(() => {
+                section.classList.add('hidden');
+                section.style.opacity = '1';
+                section.style.transform = 'translateY(0) scale(1)';
+                document.getElementById('signupForm').reset();
+            }, 400);
+            document.getElementById('messageContainer').classList.add('hidden');
+        }
+
+        // Login Form Handler
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                showMessage('Please fill in all fields');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('loginBtn');
+            const btnText = document.getElementById('loginBtnText');
+            const spinner = document.getElementById('loginSpinner');
+            
+            btnText.textContent = 'Signing in...';
+            spinner.classList.remove('hidden');
+            submitBtn.disabled = true;
+            
+            try {
+                const res = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await res.json();
+                
+                if (res.ok) {
+                    localStorage.setItem('token', data.token);
+                    showMessage('Login successful! Redirecting...', 'success');
+                    
+                    // Check user role and redirect accordingly
+                    try {
+                        const profileRes = await fetch(`${API_BASE}/profile`, {
+                            headers: { 'Authorization': `Bearer ${data.token}` }
+                        });
+                        
+                        if (profileRes.ok) {
+                            const user = await profileRes.json();
+                            setTimeout(() => {
+                                if (user.role === 'admin') {
+                                    window.location.href = 'admin.html';
+                                } else {
+                                    window.location.href = 'index.html';
+                                }
+                            }, 1500);
+                        } else {
+                            setTimeout(() => {
+                                window.location.href = 'index.html';
+                            }, 1500);
+                        }
+                    } catch (error) {
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 1500);
+                    }
+                } else {
+                    showMessage(data.error || 'Login failed');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showMessage('Network error. Please try again.');
+                document.getElementById('loginSection').classList.add('animate-shake');
+                setTimeout(() => {
+                    document.getElementById('loginSection').classList.remove('animate-shake');
+                }, 600);
+            } finally {
+                btnText.textContent = 'Sign In';
+                spinner.classList.add('hidden');
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Signup Form Handler
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const phone = document.getElementById('signupPhone').value.trim();
+            const address = document.getElementById('signupAddress').value.trim();
+            const city = document.getElementById('signupCity').value.trim();
+            const state = document.getElementById('signupState').value.trim();
+            const zipCode = document.getElementById('signupZip').value.trim();
+            const dateOfBirth = document.getElementById('signupDOB').value;
+            
+            if (!name || !email || !password) {
+                showMessage('Please fill in all required fields (marked with *)');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage('Password must be at least 6 characters long');
+                return;
+            }
+            
+            const submitBtn = document.getElementById('signupBtn');
+            const btnText = document.getElementById('signupBtnText');
+            const spinner = document.getElementById('signupSpinner');
+            
+            btnText.textContent = 'Creating account...';
+            spinner.classList.remove('hidden');
+            submitBtn.disabled = true;
+            
+            try {
+                const userData = {
+                    name,
+                    email,
+                    password,
+                    phone: phone || undefined,
+                    address: address || undefined,
+                    city: city || undefined,
+                    state: state || undefined,
+                    zipCode: zipCode || undefined,
+                    dateOfBirth: dateOfBirth || undefined
+                };
+                
+                const res = await fetch(`${API_BASE}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                });
+                
+                const data = await res.json();
+                
+                if (res.ok) {
+                    showMessage('Account created successfully! Please sign in.', 'success');
+                    document.getElementById('signupForm').reset();
+                } else {
+                    showMessage(data.error || 'Registration failed');
+                }
+            } catch (error) {
+                console.error('Signup error:', error);
+                showMessage('Network error. Please try again.');
+                document.getElementById('signupSection').classList.add('animate-shake');
+                setTimeout(() => {
+                    document.getElementById('signupSection').classList.remove('animate-shake');
+                }, 600);
+            } finally {
+                btnText.textContent = '🐾 Create Account';
+                spinner.classList.add('hidden');
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Google Sign-In placeholder (requires proper setup)
+        document.getElementById('googleSignIn').addEventListener('click', () => {
+            showMessage('Google Sign-In requires proper configuration in Google Cloud Console. Please add your domain to authorized origins.', 'error');
+        });
+
+        // Check if user is already logged in
+        if (localStorage.getItem('token')) {
+            window.location.href = 'index.html';
+        }
     </script>
 </body>
 

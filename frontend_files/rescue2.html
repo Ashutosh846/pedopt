@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Mission</title>
+
+  <!-- ✅ Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input,
+    textarea,
+    button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #22c55e;
+      color: white;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #16a34a;
+    }
+
+    #map {
+      height: 300px;
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Create Mission</h2>
+
+    <form id="missionForm">
+      <input type="text" id="title" placeholder="Mission Title" required />
+      <textarea id="description" placeholder="Description" required></textarea>
+      <input type="file" id="image" accept="image/*" />
+
+      <div id="map"></div>
+
+      <button type="submit">Create Mission</button>
+    </form>
+  </div>
+
+  <!-- ✅ Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+  <script>
+    let userLat = null;
+    let userLng = null;
+    let map, marker;
+
+    // ✅ Initialize Map once location is fetched
+    function initMap(lat, lng) {
+      map = L.map('map').setView([lat, lng], 15);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      marker = L.marker([lat, lng]).addTo(map)
+        .bindPopup('You are here')
+        .openPopup();
+    }
+
+    // ✅ Get current location automatically
+    window.onload = () => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            userLat = pos.coords.latitude;
+            userLng = pos.coords.longitude;
+            initMap(userLat, userLng);
+          },
+          (err) => {
+            alert("Please allow location access to continue.");
+            console.error(err);
+          }
+        );
+      } else {
+        alert("Geolocation is not supported by your browser");
+      }
+    };
+
+    // ✅ Handle form submission
+    document.getElementById("missionForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const title = document.getElementById("title").value;
+      const description = document.getElementById("description").value;
+      const imageFile = document.getElementById("image").files[0];
+      console.log(title)
+
+      if (!userLat || !userLng) {
+        alert("Location not detected yet!");
+        return;
+      }
+
+      try {
+        let imageUrl = "";
+        let imageId = "";
+
+        // ✅ Upload image to Cloudinary if selected
+        if (imageFile) {
+          const imgData = new FormData();
+          imgData.append("file", imageFile);
+          imgData.append("upload_preset", "frontend_upload");
+
+          const uploadRes = await fetch(
+            "https://api.cloudinary.com/v1_1/draplsr9p/image/upload", // ✅ fixed
+            {
+              method: "POST",
+              body: imgData,
+            }
+          );
+
+          const uploadData = await uploadRes.json();
+          imageUrl = uploadData.secure_url;
+          imageId = uploadData.public_id;
+          console.log(imageUrl, imageId, uploadData)
+
+        }
+
+        // ✅ Prepare mission data
+        const missionData = {
+          title,
+          description,
+          imageUrl,
+          imageId,
+          location: {
+            coordinates: [userLng, userLat] // GeoJSON order
+          }
+        };
+
+        // ✅ Send to backend API
+        const token = localStorage.getItem("token"); // Assuming JWT auth
+        const res = await fetch("http://localhost:5000/api/missions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+          },
+          body: JSON.stringify(missionData)
+        });
+
+        if (res.ok) {
+          alert("Mission created successfully!");
+          document.getElementById("missionForm").reset();
+        } else {
+          const errData = await res.json();
+          alert("Failed to create mission: " + (errData.error || res.statusText));
+        }
+
+      } catch (error) {
+        console.error("Error:", error);
+        alert("Something went wrong!");
+      }
+    });
+  </script>
+</body>
+
+</html>

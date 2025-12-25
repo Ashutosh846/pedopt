@@ -1,16 +1,26 @@
-module.exports = function adminOnly(req, res, next) {
-  console.log(req)
-  if (!req.user) return res.status(401).json({ error: 'Unauthorized' });
-  if (req.user.role) {
-    if (req.user.role !== 'admin') return res.status(403).json({ error: 'Admins only' });
-    return next();
-  }
-  const User = require('../models/User');
+const User = require('../models/User');
 
-  User.findById(req.user.userId).then(u => {
-    console.log()
-    if (!u) return res.status(401).json({ error: 'Unauthorized' });
-    if (u.role !== 'admin') return res.status(403).json({ error: 'Admins only' });
+module.exports = async function adminOnly(req, res, next) {
+  try {
+    if (!req.user || !req.user.userId) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
+
+    const user = await User.findById(req.user.userId).select('role');
+    
+    if (!user) {
+      console.warn(`Admin access attempt with invalid user ID: ${req.user.userId}`);
+      return res.status(401).json({ error: 'User not found' });
+    }
+    
+    if (user.role !== 'admin') {
+      console.warn(`Non-admin user attempted admin access: ${req.user.userId}`);
+      return res.status(403).json({ error: 'Admin access required' });
+    }
+    
     next();
-  }).catch(err => next(err));
+  } catch (err) {
+    console.error('Admin middleware error:', err);
+    next(err);
+  }
 };

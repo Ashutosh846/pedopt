@@ -7,6 +7,16 @@
   <title>Rescue — Pedopt</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="assets/css/styles.css">
+   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+
+  <style>
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
 </head>
 <body class="min-h-screen bg-gray-50 text-slate-800">
   <header id="site-header" class="fixed top-0 left-0 right-0 z-40">
@@ -31,8 +41,7 @@
               <li><a href="about.html" class="hover:underline text-sky-200">About</a></li>
               <li><a href="adopt.html" class="hover:underline">Adopt</a></li>
               <li><a href="donate.html" class="hover:underline">Donate</a></li>
-              <li><a href="rescue.html" class="hover:underline">Rescue</a></li>
-              <li><a href="explore.html" class="hover:underline">Explore</a></li>
+              <li><a href="rescue.html" class="hover:underline">Rescue</a></li> 
               <li><a href="contact.html" class="hover:underline">Contact</a></li>
             </ul>
           </div>
@@ -66,32 +75,127 @@
   </header>
 
   <main class="pt-20">
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="flex justify-between items-center mb-6">
-        <h1 class="text-2xl font-bold">Rescue Missions</h1>
-        <a href="#report" class="px-3 py-2 bg-sky-600 text-white rounded-md">Report an Animal</a>
-      </div>
-
-      <div id="missionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Missions injected by JS -->
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-red-50 to-orange-50 py-12">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <h1 class="text-3xl font-bold text-gray-800 mb-4">Animal Rescue Missions</h1>
+        <p class="text-lg text-gray-600 mb-6">
+          Help save animals in need. Report emergencies or join ongoing rescue efforts in your area.
+        </p>
+        <div class="flex justify-center gap-4">
+          <a href="#report" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-lg transition duration-200">
+            🚨 Report Emergency
+          </a>
+          <a href="#missions" class="bg-sky-600 hover:bg-sky-700 text-white font-semibold px-6 py-3 rounded-lg transition duration-200">
+            👥 View Missions
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- Report form modal (simple inline for demo) -->
-    <section id="report" class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-      <div class="bg-white p-6 rounded-xl shadow">
-        <h3 class="font-semibold mb-2">Report an animal in need</h3>
-        <form id="reportForm" class="space-y-3">
-          <input id="reportTitle" class="w-full px-3 py-2 rounded-md border" placeholder="Short title" />
-          <textarea id="reportDesc" class="w-full px-3 py-2 rounded-md border" rows="4" placeholder="Description & location"></textarea>
-          <input id="reportImage" type="url" class="w-full px-3 py-2 rounded-md border" placeholder="Image URL (optional)" />
-          <div class="flex gap-2">
-            <button type="submit" class="px-3 py-2 bg-sky-600 text-white rounded-md">Submit</button>
+    <!-- Active Missions -->
+    <section id="missions" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-800">Active Rescue Missions</h2>
+          <p class="text-gray-600 mt-1">Animals that need immediate help</p>
+        </div>
+        <div class="flex items-center gap-2 text-sm">
+          <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></div>
+          <span class="text-gray-600">Live updates</span>
+        </div>
+      </div>
+
+      <div id="missionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Missions will be injected by JS -->
+      </div>
+
+      <div id="noMissionsMessage" class="hidden text-center py-12">
+        <div class="text-gray-400 mb-4">
+          <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-medium text-gray-600 mb-2">No active missions</h3>
+        <p class="text-gray-500">Great news! No animals currently need rescue in your area.</p>
+      </div>
+    </section>
+
+    <!-- Report Form -->
+    <section id="report" class="bg-gray-50 py-12">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+          <div class="bg-gradient-to-r from-slate-900 via-sky-700 to-sky-400 text-white p-6">
+            <h2 class="text-2xl font-bold mb-2">Report an Animal in Need</h2>
+            <p class="text-sky-100">Provide details about the animal's location and condition</p>
           </div>
-        </form>
+          
+          <div class="p-6">
+            <form id="missionForm" class="space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Mission Title *</label>
+                  <input type="text" id="title" 
+                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sky-500 focus:border-transparent" 
+                    placeholder="e.g. Injured dog near Main Street" required />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Urgency Level</label>
+                  <select id="urgency" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sky-500 focus:border-transparent">
+                    <option value="high">🚨 High - Immediate danger</option>
+                    <option value="medium">⚠️ Medium - Needs help soon</option>
+                    <option value="low">ℹ️ Low - Non-emergency</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Description *</label>
+                <textarea id="description" rows="4"
+                  class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sky-500 focus:border-transparent" 
+                  placeholder="Describe the animal's condition, behavior, and any immediate dangers..." required></textarea>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Photo (Optional)</label>
+                <input type="file" id="image" accept="image/*" 
+                  class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-sky-500 focus:border-transparent" />
+                <p class="text-sm text-gray-500 mt-1">A photo helps rescuers prepare appropriate equipment</p>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Location *</label>
+                <p class="text-sm text-gray-600 mb-3">Click on the map to mark the exact location, or allow location access for automatic detection.</p>
+                <div id="map" class="h-64 rounded-lg border border-gray-300"></div>
+                <div id="locationInfo" class="mt-2 text-sm text-gray-600"></div>
+              </div>
+
+              <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                <h3 class="font-medium text-yellow-800 mb-2">⚠️ Emergency Guidelines:</h3>
+                <ul class="text-sm text-yellow-700 space-y-1">
+                  <li>• For severe injuries or immediate danger, call local animal control first</li>
+                  <li>• Do not approach aggressive or unknown animals</li>
+                  <li>• Provide as much detail as possible about the location</li>
+                  <li>• Stay nearby if safe to guide rescuers</li>
+                </ul>
+              </div>
+
+              <div class="flex gap-4">
+                <button type="submit" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200">
+                  🚨 Submit Rescue Mission
+                </button>
+                <button type="button" onclick="document.getElementById('missionForm').reset(); document.getElementById('locationInfo').textContent = '';" 
+                  class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition duration-200">
+                  Clear Form
+                </button>
+              </div>
+            </form>
+            
+            <div id="responseMessage" class="mt-4"></div>
+          </div>
+        </div>
       </div>
     </section>
-
   </main>
 
   <footer class="mt-12 bg-gradient-to-r from-slate-900 via-sky-700 to-sky-400 text-white py-6">
@@ -99,5 +203,366 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth-search.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+  <script>
+    let allMissions = [];
+
+    // Enhanced mission card creation
+    function createMissionCard(mission) {
+      if (!mission || !mission.location || !mission.location.coordinates) {
+        console.error('Invalid mission data:', mission);
+        return document.createElement('div');
+      }
+      
+      const card = document.createElement('div');
+      card.className = 'bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300';
+      
+      const urgencyColors = {
+        high: 'bg-red-100 text-red-800 border-red-200',
+        medium: 'bg-yellow-100 text-yellow-800 border-yellow-200', 
+        low: 'bg-blue-100 text-blue-800 border-blue-200'
+      };
+      
+      const urgencyIcons = {
+        high: '🚨',
+        medium: '⚠️',
+        low: 'ℹ️'
+      };
+
+      const timeAgo = mission.createdAt ? getTimeAgo(new Date(mission.createdAt)) : 'Unknown';
+      const [lng, lat] = mission.location.coordinates || [0, 0];
+
+      card.innerHTML = `
+        <div class="relative">
+          ${mission.imageUrl ? 
+            `<img src="${mission.imageUrl}" alt="${mission.title}" class="w-full h-48 object-cover" />` :
+            `<div class="w-full h-48 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+              <svg class="w-16 h-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>`
+          }
+          <div class="absolute top-3 right-3 ${urgencyColors.high} px-2 py-1 rounded-full text-xs font-medium border">
+            ${urgencyIcons.high} URGENT
+          </div>
+          <div class="absolute top-3 left-3 bg-white bg-opacity-90 px-2 py-1 rounded-full text-xs font-medium">
+            ${timeAgo}
+          </div>
+        </div>
+        <div class="p-4">
+          <h3 class="font-semibold text-lg text-gray-800 mb-2">${mission.title || 'Untitled Mission'}</h3>
+          <p class="text-gray-600 text-sm mb-3 line-clamp-2">${mission.description || 'No description available'}</p>
+          <div class="flex items-center justify-between text-xs text-gray-500 mb-3">
+            <span>Reported by: ${mission.reporter?.name || 'Anonymous'}</span>
+            <span>📍 ${lat ? lat.toFixed(4) : '0.0000'}, ${lng ? lng.toFixed(4) : '0.0000'}</span>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="viewMissionLocation(${lat}, ${lng})" class="flex-1 bg-sky-600 hover:bg-sky-700 text-white text-sm px-3 py-2 rounded-lg transition duration-200">
+              🗺️ View Location
+            </button>
+            <button onclick="joinMission('${mission._id}')" class="flex-1 bg-slate-600 hover:bg-slate-700 text-white text-sm px-3 py-2 rounded-lg transition duration-200">
+              👋 Join Mission
+            </button>
+          </div>
+        </div>
+      `;
+      
+      return card;
+    }
+
+    // Load and display missions
+    async function loadMissions() {
+      const grid = document.getElementById('missionsGrid');
+      const noMessage = document.getElementById('noMissionsMessage');
+      
+      // Don't show loading if we already have missions displayed
+      if (!allMissions.length) {
+        grid.innerHTML = '<div class="col-span-full text-center py-8 text-gray-500">Loading rescue missions...</div>';
+      }
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/missions');
+        
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        const data = await response.json();
+        allMissions = Array.isArray(data) ? data : [];
+        
+        console.log('Loaded missions:', allMissions);
+        displayMissions(allMissions);
+        
+      } catch (error) {
+        console.error('Error loading missions:', error);
+        // Only show error if we don't have cached missions
+        if (!allMissions.length) {
+          grid.innerHTML = `
+            <div class="col-span-full text-center py-8">
+              <div class="text-red-500 mb-4">
+                <p class="font-medium">Failed to load missions</p>
+                <p class="text-sm text-gray-600 mt-1">${error.message}</p>
+              </div>
+              <button onclick="loadMissions()" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm">
+                Try Again
+              </button>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function displayMissions(missions) {
+      const grid = document.getElementById('missionsGrid');
+      const noMessage = document.getElementById('noMissionsMessage');
+      
+      // Clear any loading states
+      grid.innerHTML = '';
+      
+      if (!missions || missions.length === 0) {
+        grid.classList.add('hidden');
+        noMessage.classList.remove('hidden');
+        return;
+      }
+      
+      grid.classList.remove('hidden');
+      noMessage.classList.add('hidden');
+      
+      // Create document fragment for better performance
+      const fragment = document.createDocumentFragment();
+      
+      missions.forEach(mission => {
+        try {
+          fragment.appendChild(createMissionCard(mission));
+        } catch (error) {
+          console.error('Error creating mission card:', error, mission);
+        }
+      });
+      
+      // Add all cards at once to prevent flickering
+      grid.appendChild(fragment);
+    }
+
+    function getTimeAgo(date) {
+      const now = new Date();
+      const diffMs = now - date;
+      const diffMins = Math.floor(diffMs / 60000);
+      const diffHours = Math.floor(diffMs / 3600000);
+      const diffDays = Math.floor(diffMs / 86400000);
+      
+      if (diffMins < 60) return `${diffMins}m ago`;
+      if (diffHours < 24) return `${diffHours}h ago`;
+      return `${diffDays}d ago`;
+    }
+
+    function viewMissionLocation(lat, lng) {
+      window.open(`https://www.google.com/maps?q=${lat},${lng}`, '_blank');
+    }
+
+    function joinMission(missionId) {
+      const mission = allMissions.find(m => m._id === missionId);
+      if (mission) {
+        alert(`Thank you for wanting to help with "${mission.title}"! Contact information will be provided after verification.`);
+      }
+    }
+
+
+
+    // Check login and load missions when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!localStorage.getItem('token')) {
+        window.location.href = 'auth.html';
+        return;
+      }
+      setTimeout(loadMissions, 100);
+    });
+    
+    // Also load when window is fully loaded
+    window.addEventListener('load', loadMissions);
+
+    // Map and form functionality
+    let userLat = null;
+    let userLng = null;
+    let map, marker;
+
+    function initMap(lat, lng) {
+      map = L.map('map').setView([lat, lng], 15);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      marker = L.marker([lat, lng], {
+        draggable: true
+      }).addTo(map)
+        .bindPopup('Animal location - Drag to adjust')
+        .openPopup();
+
+      // Update coordinates when marker is dragged
+      marker.on('dragend', function(e) {
+        const pos = e.target.getLatLng();
+        userLat = pos.lat;
+        userLng = pos.lng;
+        updateLocationInfo(pos.lat, pos.lng);
+      });
+
+      // Allow clicking on map to move marker
+      map.on('click', function(e) {
+        marker.setLatLng(e.latlng);
+        userLat = e.latlng.lat;
+        userLng = e.latlng.lng;
+        updateLocationInfo(e.latlng.lat, e.latlng.lng);
+      });
+
+      updateLocationInfo(lat, lng);
+    }
+
+    function updateLocationInfo(lat, lng) {
+      document.getElementById('locationInfo').textContent = 
+        `Selected location: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+    }
+
+    // Get current location automatically
+    window.addEventListener('load', () => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            userLat = pos.coords.latitude;
+            userLng = pos.coords.longitude;
+            initMap(userLat, userLng);
+          },
+          (err) => {
+            console.warn('Location access denied, using default location');
+            // Default to a central location if geolocation fails
+            userLat = 40.7128;
+            userLng = -74.0060;
+            initMap(userLat, userLng);
+          }
+        );
+      } else {
+        // Fallback for browsers without geolocation
+        userLat = 40.7128;
+        userLng = -74.0060;
+        initMap(userLat, userLng);
+      }
+    });
+
+    // Handle form submission
+    document.getElementById("missionForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const token = localStorage.getItem("token");
+      if (!token) {
+        window.location.href = 'auth.html';
+        return;
+      }
+
+      const title = document.getElementById("title").value;
+      const description = document.getElementById("description").value;
+      const imageFile = document.getElementById("image").files[0];
+      
+      // Validate inputs
+      if (!title.trim() || !description.trim()) {
+        document.getElementById("responseMessage").innerHTML = 
+          '<div class="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">Title and description are required.</div>';
+        return;
+      }
+      
+      if (title.length > 100 || description.length > 1000) {
+        document.getElementById("responseMessage").innerHTML = 
+          '<div class="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">Title must be under 100 characters and description under 1000 characters.</div>';
+        return;
+      }
+
+      if (!userLat || !userLng) {
+        document.getElementById("responseMessage").innerHTML = 
+          '<div class="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">Please select a location on the map.</div>';
+        return;
+      }
+
+      // Show loading state
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Submitting...';
+      submitBtn.disabled = true;
+
+      try {
+        let imageUrl = "";
+        let imageId = "";
+
+        // Upload image if selected
+        if (imageFile) {
+          const imgData = new FormData();
+          imgData.append("file", imageFile);
+          imgData.append("upload_preset", "frontend_upload");
+
+          const uploadRes = await fetch(
+            "https://api.cloudinary.com/v1_1/draplsr9p/image/upload",
+            {
+              method: "POST",
+              body: imgData,
+            }
+          );
+
+          const uploadData = await uploadRes.json();
+          
+          if (!uploadData.secure_url) {
+            throw new Error('Image upload failed');
+          }
+          
+          imageUrl = uploadData.secure_url;
+          imageId = uploadData.public_id;
+        }
+
+        const missionData = {
+          title: title.trim(),
+          description: description.trim(),
+          imageUrl,
+          imageId,
+          location: {
+            coordinates: [parseFloat(userLng), parseFloat(userLat)]
+          }
+        };
+
+        const res = await fetch("http://localhost:5000/api/missions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+          },
+          body: JSON.stringify(missionData)
+        });
+
+        const result = await res.json();
+
+        if (res.ok) {
+          console.log('Mission created successfully:', result);
+          document.getElementById("responseMessage").innerHTML = 
+            '<div class="bg-green-50 border border-green-200 rounded-lg p-4 text-green-700">✅ Rescue mission submitted successfully! Local rescuers will be notified.</div>';
+          document.getElementById("missionForm").reset();
+          document.getElementById('locationInfo').textContent = '';
+          
+          // Wait a moment then reload missions
+          setTimeout(() => {
+            loadMissions();
+          }, 1000);
+        } else {
+          console.error('Mission creation failed:', result);
+          document.getElementById("responseMessage").innerHTML = 
+            `<div class="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">❌ ${result.error || "Failed to submit mission"}</div>`;
+        }
+
+      } catch (error) {
+        console.error("Error:", error);
+        document.getElementById("responseMessage").innerHTML = 
+          `<div class="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">⚠️ Network error: ${error.message}</div>`;
+      } finally {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>

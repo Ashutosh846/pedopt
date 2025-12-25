@@ -11,8 +11,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
   <script type="module" src="https://unpkg.com/lucide@0.230.0/dist/esm/lucide.js"></script>
-  <!-- FontAwesome (fallback) -->
-  <script src="https://kit.fontawesome.com/a2d9b3f9b8.js" crossorigin="anonymous"></script>
+
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 
@@ -40,8 +39,7 @@
               <li><a href="about.html" class="hover:underline text-sky-200">About</a></li>
               <li><a href="adopt.html" class="hover:underline">Adopt</a></li>
               <li><a href="donate.html" class="hover:underline">Donate</a></li>
-              <li><a href="rescue.html" class="hover:underline">Rescue</a></li>
-              <li><a href="explore.html" class="hover:underline">Explore</a></li>
+              <li><a href="rescue.html" class="hover:underline">Rescue</a></li> 
               <li><a href="contact.html" class="hover:underline">Contact</a></li>
             </ul>
           </div>
@@ -57,7 +55,6 @@
               </div>
             </div>
 
-
             <div id="authButtons" class="flex items-center gap-2">
               <!-- Buttons populated by main.js using isLogin variable -->
             </div>
@@ -65,7 +62,8 @@
             <button id="menuToggle" class="md:hidden p-2 rounded-md hover:bg-white/10">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
                 stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
           </div>
@@ -74,67 +72,39 @@
     </nav>
   </header>
 
-  <main class="pt-20">
-    <!-- Hero -->
-    <section class="bg-white pb-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          <div class="space-y-6">
-            <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Pedopt :- <span class="text-sky-600">Find Your
-                Perfect Pet, Save a Life Today</span></h1>
-            <p class="text-lg text-slate-600">Pedopt connects loving homes with pets in need. Adopt, donate, volunteer,
-              or shop to support rescues.</p>
-            <div class="flex items-center gap-4">
-              <a href="adopt.html"
-                class="inline-block px-6 py-3 rounded-full bg-gradient-to-r from-sky-600 to-sky-400 text-white shadow-md transform transition hover:scale-105">Get
-                Started</a>
-              <a href="#features" class="text-sm underline hover:no-underline">Learn more</a>
-            </div>
-
-            <a href="adopt.html">
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-                <div class="p-4 rounded-xl bg-white shadow hover:shadow-lg transition transform hover:-translate-y-1">
-                  <div class="text-2xl">🐶</div>
-                  <h4 class="font-semibold">Adopt a Pet</h4>
-                  <p class="text-sm text-slate-500">Find pets by breed, age, size and location.</p>
-                </div>
-            </a>
-
-            <a href="donate.html">
-              <div class="p-4 rounded-xl bg-white shadow hover:shadow-lg transition transform hover:-translate-y-1">
-                <div class="text-2xl">💝</div>
-                <h4 class="font-semibold">Donate</h4>
-                <p class="text-sm text-slate-500">Support shelters and rescue operations.</p>
-              </div>
-            </a>
-
-            <a href="rescue.html">
-              <div class="p-4 rounded-xl bg-white shadow hover:shadow-lg transition transform hover:-translate-y-1">
-                <div class="text-2xl">🚨</div>
-                <h4 class="font-semibold">Rescue & Support</h4>
-                <p class="text-sm text-slate-500">Report animals who need help.</p>
-              </div>
-            </a>
-
-            <a href="tips.html">
-              <div class="p-4 rounded-xl bg-white shadow hover:shadow-lg transition transform hover:-translate-y-1">
-                <div class="text-2xl">🩺</div>
-                <h4 class="font-semibold">Pet Care Tips</h4>
-                <p class="text-sm text-slate-500">Guides and health tips for pets.</p>
-              </div>
-          </div>
-          </a>
-
-        </div>
-
-        <div class="order-first md:order-last">
-          <div class="bg-gradient-to-br from-sky-50 to-white p-6 rounded-2xl shadow-xl">
-            <img
-              src="https://media.gettyimages.com/id/1193325640/photo/pet-family-portrait.jpg?s=612x612&w=0&k=20&c=Qje-1_WYi5Vl3N2IfB79qWiUEY8ZoWYjmfrx8OXXE3o="
-              alt="pets" class="w-full h-80 object-cover rounded-lg shadow-md">
-          </div>
-        </div>
+  <main class="pt-16">
+    <!-- Hero with Slideshow Background -->
+    <section class="relative h-[90vh] flex items-center justify-center overflow-hidden">
+      <!-- Background Slideshow -->
+      <div id="slideshow" class="absolute inset-0 w-full h-full">
+        <img src="./assets/img/dog 3.jpg"
+          class="slide absolute inset-0 w-full h-full object-cover opacity-100 transition-opacity duration-1000" />
+        <img src="./assets/img/dog 4.jpg"
+          class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
+        <img src="./assets/img/dog.webp"
+        class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
+        <img src="./assets/img/cat.webp"
+        class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
+        <img src="./assets/img/dog2.jpg"
+        class="slide absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1000" />
       </div>
+
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-black/40"></div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 text-center px-4">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight">
+          Pedopt :- <span class="text-sky-400">Find Your Perfect Pet, Save a Life Today</span>
+        </h1>
+        <p class="mt-4 text-lg text-gray-200">Pedopt connects loving homes with pets in need. Adopt, donate,
+          volunteer, or shop to support rescues.</p>
+        <div class="mt-6 flex justify-center gap-4">
+          <a href="adopt.html"
+            class="px-6 py-3 rounded-full bg-sky-600 hover:bg-sky-500 text-white shadow-md transition">Get
+            Started</a>
+          <a href="#features" class="text-sm underline text-white hover:no-underline">Learn more</a>
+        </div>
       </div>
     </section>
 
@@ -142,36 +112,41 @@
     <section id="features" class="py-12">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 class="text-2xl font-bold mb-6">Our Services</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
           <a href="adopt.html">
-            <div class="p-5 bg-white rounded-xl shadow hover:shadow-lg transition">
-              <h3 class="font-semibold">Adopt</h3>
-              <p class="text-sm text-slate-500 mt-2">Browse animals available near you.</p>
+            <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition text-center">
+              <div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">Adopt</h3>
+              <p class="text-sm text-slate-500">Find your perfect companion from animals available for adoption near you.</p>
             </div>
           </a>
-
           <a href="donate.html">
-            <div class="p-5 bg-white rounded-xl shadow hover:shadow-lg transition">
-              <h3 class="font-semibold">Donate</h3>
-              <p class="text-sm text-slate-500 mt-2">Help fund rescues and medical care.</p>
+            <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition text-center">
+              <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">Donate</h3>
+              <p class="text-sm text-slate-500">Support animal welfare by contributing to rescue operations and medical care.</p>
             </div>
           </a>
-
           <a href="rescue.html">
-            <div class="p-5 bg-white rounded-xl shadow hover:shadow-lg transition">
-              <h3 class="font-semibold">Rescue</h3>
-              <p class="text-sm text-slate-500 mt-2">Report or join rescue missions.</p>
+            <div class="p-6 bg-white rounded-xl shadow hover:shadow-lg transition text-center">
+              <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">Rescue</h3>
+              <p class="text-sm text-slate-500">Report animals in need or join rescue missions to help save lives.</p>
             </div>
           </a>
-
-          <a href="explore.html">
-            <div class="p-5 bg-white rounded-xl shadow hover:shadow-lg transition">
-              <h3 class="font-semibold">Merchandise</h3>
-              <p class="text-sm text-slate-500 mt-2">Support shelters by buying goods.</p>
-            </div>
-          </a>
-
         </div>
       </div>
     </section>
@@ -182,7 +157,7 @@
         <h3 class="text-xl font-semibold">Join our community of pet lovers</h3>
         <p class="mt-2 text-slate-600">Volunteer, donate or adopt — every action counts.</p>
         <div class="mt-4">
-          <a href="explore.html" class="inline-block px-5 py-2 rounded-md bg-white shadow">Explore Collections</a>
+          <a href="contact.html" class="inline-block px-5 py-2 rounded-md bg-white shadow">Get Involved</a>
         </div>
       </div>
     </section>
@@ -196,13 +171,6 @@
           <h4 class="font-semibold">Pedopt</h4>
           <p class="text-sm text-white/80">Adopt. Donate. Rescue. Care.</p>
         </div>
-        <!-- <div>
-          <p>
-        Pedopt is a non-profit initiative that bridges the gap between rescued pets and compassionate adopters. 
-        Our platform provides resources for adoption, donation, rescue missions, and pet care tips. 
-        With the support of volunteers and donors, we strive to reduce pet homelessness and promote animal welfare.
-      </p>
-        </div> -->
         <div class="flex items-center gap-4">
           <a href="#" aria-label="facebook" class="hover:underline">Facebook</a>
           <a href="https://www.instagram.com/" aria-label="instagram" class="hover:underline">Instagram</a>
@@ -213,7 +181,31 @@
   </footer>
 
   <script src="assets/js/main.js"></script>
-  <script>/* Init icons if lucide loaded */ if (window.lucide) window.lucide && window.lucide.createIcons();</script>
+  <script src="assets/js/auth-search.js"></script>
+  <script>
+    /* Init icons if lucide loaded */
+    if (window.lucide) window.lucide && window.lucide.createIcons();
+
+    // Background Slideshow
+    const slides = document.querySelectorAll("#slideshow .slide");
+    let current = 0;
+
+    function showNextSlide() {
+      slides[current].classList.remove("opacity-100");
+      slides[current].classList.add("opacity-0");
+
+      current = (current + 1) % slides.length;
+
+      slides[current].classList.remove("opacity-0");
+      slides[current].classList.add("opacity-100");
+    }
+
+    setInterval(showNextSlide, 4000); // change every 4s
+
+
+  </script>
 </body>
 
 </html>
+
+
